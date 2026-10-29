@@ -177,7 +177,7 @@
         searchModal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
         searchInput.value = "";
-        searchResults.innerHTML = '<div class="search-empty">Start typing to search the documentation.</div>';
+        searchResults.innerHTML = '<div class="search-empty">Documentation search results appear here.</div>';
     }
 
     searchTrigger.addEventListener("click", openSearch);
@@ -198,7 +198,7 @@
         const query = searchInput.value.trim().toLowerCase();
 
         if (!query) {
-            searchResults.innerHTML = '<div class="search-empty">Start typing to search the documentation.</div>';
+            searchResults.innerHTML = '<div class="search-empty">Documentation search results appear here.</div>';
             return;
         }
 
