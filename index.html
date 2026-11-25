@@ -502,14 +502,16 @@ window.postMessage(message, "*");</code></pre>
           </div>
 
           <h3>gameModeChange</h3>
-          <p>The provider sends <code class="protocol-label">event:gameModeChange</code> when a game feature changes the bet multiplier for the active game mode. Top Spin multiplies each original bet amount from the active <code>config.gameModeData</code> entry by <code>event.data.betMultiplier</code>. A multiplier of <code>1</code> restores the original amounts, and <code>2</code> doubles them. The example includes <code>event.data.gameMode</code> for the configured mode. Top Spin uses its currently active mode to select the bet list.</p>
-          <p>After initialization, send <code class="protocol-label">event:betChange</code> first with the new total bet in <code>event.data.value</code>, then send <code class="protocol-label">event:gameModeChange</code> with the new multiplier. In this example, changing the multiplier from <code>1</code> to <code>2</code> increases the current total bet from 20 to 40.</p>
+          <p><strong>If applicable - only for dynamic extra/double bet game feature</strong></p>
+          <p>The provider sends <code class="protocol-label">event:gameModeChange</code> to report the bet multiplier for the active game mode. Top Spin multiplies each original bet amount from the active <code>config.gameModeData</code> entry by <code>event.data.betMultiplier</code>. A multiplier of <code>1</code> restores the original amounts, and <code>2</code> doubles them. The example includes <code>event.data.gameMode</code> for the configured mode. Top Spin uses its currently active mode to select the bet list.</p>
           <div class="code-block compact-code">
-            <div class="code-header"><span>Example · Changing the bet multiplier from 1 to 2</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"betChange","data":{"value":40}}}
-{"event":{"name":"gameModeChange","data":{"gameMode":0,"betMultiplier":2}}}</code></pre>
+            <div class="code-header"><span>Example · Restoring a bet multiplier of 2</span><button class="copy-button">Copy</button></div>
+            <pre><code>{"event":{"name":"gameModeChange","data":{"gameMode":0,"betMultiplier":2}}}</code></pre>
           </div>
-          <p>If the game starts with a multiplier other than <code>1</code>, send <code class="protocol-label">event:gameModeChange</code> after <code>config</code> and before the first <code class="protocol-label">mode:ready</code>. During <code class="protocol-label">mode:init</code>, Top Spin also applies the multiplier to its current total bet to set the initial bet.</p>
+          <p>When the provider sends <code class="protocol-label">event:gameModeChange</code> during initialization, it reports the active multiplier in <code>event.data.betMultiplier</code>.</p>
+          <p><code class="protocol-label">mode:init</code> → <code>config</code> → <code class="protocol-label">event:gameModeChange</code> → <code class="protocol-label">mode:ready</code></p>
+          <p>If changing the multiplier during play also changes the total bet, first send <code class="protocol-label">event:betChange</code> with the new total in <code>event.data.value</code>. Then send <code class="protocol-label">event:gameModeChange</code> with the new multiplier in <code>event.data.betMultiplier</code>.</p>
+          <p>If a player changes the bet multiplier, the provider restores their last active <code>betMultiplier</code> value the next time they re-enter the game.</p>
         </section>
 
         <section class="doc-section" id="actions" data-title="Actions">
