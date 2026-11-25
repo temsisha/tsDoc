@@ -371,6 +371,10 @@ window.postMessage(message, "*");</code></pre>
           <h2>Config</h2>
           <p>The config message is sent by the provider game Front End after <code class="protocol-label">mode:init</code>. It provides Top Spin with game configuration such as total bet, active lines, game mode and the available bets for each game mode.</p>
 
+          <h3>Total bet</h3>
+          <p><code>config.totalBet</code> is the initial total stake for one spin reported by the provider for the selected game mode. Use a value from the <code>bets</code> array of the <code>gameModeData</code> entry identified by <code>config.gameMode</code>. Top Spin may adjust the bet during setup.</p>
+          <p>For example, if the total stake consists of 5 active lines at 10 per line, set <code>totalBet</code> to <code>50</code>.</p>
+
           <div class="code-block">
             <div class="code-header"><span>Example · FIXED_LINES · fixed 5 lines</span><button class="copy-button">Copy</button></div>
             <pre><code>{
@@ -474,6 +478,7 @@ window.postMessage(message, "*");</code></pre>
             <div class="reference-item"><code>increaseWin</code><span>Cumulative win for the spin.</span></div>
             <div class="reference-item"><code>betChange</code><span>Current bet value changed.</span></div>
             <div class="reference-item"><code>linesChange</code><span>Active lines and bet changed.</span></div>
+            <div class="reference-item"><code>gameModeChange</code><span>Bet multiplier changed for the active game mode.</span></div>
             <div class="reference-item"><code>splashScreenOpen</code><span>Splash screen opened.</span></div>
             <div class="reference-item"><code>splashScreenClose</code><span>Splash screen closed.</span></div>
             <div class="reference-item"><code>payTable</code><span>Paytable visibility changed.</span></div>
@@ -495,6 +500,16 @@ window.postMessage(message, "*");</code></pre>
 {"event":{"name":"gameClosing","data":{}}}
 {"event":{"name":"errorDialog","data":{}}}</code></pre>
           </div>
+
+          <h3>gameModeChange</h3>
+          <p>The provider sends <code class="protocol-label">event:gameModeChange</code> when a game feature changes the bet multiplier for the active game mode. Top Spin multiplies each original bet amount from the active <code>config.gameModeData</code> entry by <code>event.data.betMultiplier</code>. A multiplier of <code>1</code> restores the original amounts, and <code>2</code> doubles them. The example includes <code>event.data.gameMode</code> for the configured mode. Top Spin uses its currently active mode to select the bet list.</p>
+          <p>After initialization, send <code class="protocol-label">event:betChange</code> first with the new total bet in <code>event.data.value</code>, then send <code class="protocol-label">event:gameModeChange</code> with the new multiplier. In this example, changing the multiplier from <code>1</code> to <code>2</code> increases the current total bet from 20 to 40.</p>
+          <div class="code-block compact-code">
+            <div class="code-header"><span>Example · Changing the bet multiplier from 1 to 2</span><button class="copy-button">Copy</button></div>
+            <pre><code>{"event":{"name":"betChange","data":{"value":40}}}
+{"event":{"name":"gameModeChange","data":{"gameMode":0,"betMultiplier":2}}}</code></pre>
+          </div>
+          <p>If the game starts with a multiplier other than <code>1</code>, send <code class="protocol-label">event:gameModeChange</code> after <code>config</code> and before the first <code class="protocol-label">mode:ready</code>. During <code class="protocol-label">mode:init</code>, Top Spin also applies the multiplier to its current total bet to set the initial bet.</p>
         </section>
 
         <section class="doc-section" id="actions" data-title="Actions">
