@@ -510,8 +510,8 @@ window.postMessage(message, "*");</code></pre>
           </div>
           <p>When the provider sends <code class="protocol-label">event:gameModeChange</code> during initialization, it reports the active multiplier in <code>event.data.betMultiplier</code>.</p>
           <p><code class="protocol-label">mode:init</code> → <code>config</code> → <code class="protocol-label">event:gameModeChange</code> → <code class="protocol-label">mode:ready</code></p>
-          <p>If changing the multiplier during play also changes the total bet, first send <code class="protocol-label">event:betChange</code> with the new total in <code>event.data.value</code>. Then send <code class="protocol-label">event:gameModeChange</code> with the new multiplier in <code>event.data.betMultiplier</code>.</p>
-          <p>If a player changes the bet multiplier, the provider restores their last active <code>betMultiplier</code> value the next time they re-enter the game.</p>
+          <p>When a multiplier change affects the total bet during play, the provider sends <code class="protocol-label">event:betChange</code> with the new total in <code>event.data.value</code>, followed by <code class="protocol-label">event:gameModeChange</code> with the new multiplier in <code>event.data.betMultiplier</code>.</p>
+          <p>On re-entry, the provider restores the last active <code>betMultiplier</code> value.</p>
         </section>
 
         <section class="doc-section" id="actions" data-title="Actions">
