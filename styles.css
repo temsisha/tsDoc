@@ -81,13 +81,7 @@ code, pre { font-family: "JetBrains Mono", Consolas, monospace; }
   gap: 24px;
 }
 .brand { display: flex; align-items: center; text-decoration: none; min-width: 0; }
-.brand-mark {
-  width: 31px; height: 31px; border-radius: 9px;
-  display: grid; place-items: center;
-  background: var(--text);
-  color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: -.03em;
-}
-.brand-name { font-weight: 700; margin-left: 10px; font-size: 15px; }
+.brand-name { font-weight: 700; font-size: 15px; }
 .brand-divider { height: 18px; width: 1px; background: var(--border-strong); margin: 0 10px; }
 .brand-docs { color: var(--text-soft); font-size: 14px; }
 
@@ -341,7 +335,6 @@ p code, li code { color: var(--accent-strong); background: var(--accent-soft); b
   .rr-arrow { transform: rotate(90deg); justify-self: center; }
   .timeline-item > div { flex-direction: column; align-items: flex-start; gap: 6px; }
   .doc-footer { flex-direction: column; align-items: flex-start; }
-  .brand-divider, .brand-docs { display: none; }
 }
 
 /* Beginner-friendly wrapper explanation */
@@ -427,4 +420,10 @@ p code, li code { color: var(--accent-strong); background: var(--accent-soft); b
   .topbar-inner { gap: 8px; padding-inline: 12px; }
   .topbar-actions { gap: 5px; }
   .pdf-download-label { display: none; }
+}
+
+@media (max-width: 480px) {
+  .brand-name { font-size: 14px; }
+  .brand-docs { font-size: 12px; }
+  .brand-divider { margin-inline: 6px; }
 }

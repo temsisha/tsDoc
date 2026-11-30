@@ -8,14 +8,14 @@
       content="Top Spin Front End Wrapper Protocol documentation"
     />
     <title>Top Spin Front End Wrapper Protocol</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=blue" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261029-7" />
+    <link rel="stylesheet" href="styles.css?v=20261029-8" />
   </head>
   <body>
     <header class="topbar">
@@ -25,7 +25,6 @@
           href="#welcome"
           aria-label="Top Spin documentation home"
         >
-          <span class="brand-mark">TS</span>
           <span class="brand-name">Top Spin</span>
           <span class="brand-divider"></span>
           <span class="brand-docs">Docs</span>
@@ -46,11 +45,11 @@
         </button>
 
         <div class="topbar-actions">
-          <span class="version">v4.5</span>
+          <span class="version">v4.6</span>
           <a
             class="pdf-download"
-            href="output/pdf/Top_Spin_FE_Wrapper_Protocol_v4.5_Website.pdf"
-            download="Top_Spin_FE_Wrapper_Protocol_v4.5.pdf"
+            href="output/pdf/Top_Spin_FE_Wrapper_Protocol_v4.6_Website.pdf"
+            download="Top_Spin_FE_Wrapper_Protocol_v4.6.pdf"
             aria-label="Download PDF"
           ><span class="pdf-download-label">Download </span>PDF</a>
           <button
@@ -160,7 +159,7 @@
 
         <div class="sidebar-footer">
           <span>Top Spin Front End Wrapper</span>
-          <span>Protocol v4.5</span>
+          <span>Protocol v4.6</span>
         </div>
       </aside>
 
@@ -896,13 +895,21 @@ window.parent.postMessage(message, "*");</code></pre>
               mode and the available bets for each game mode.
             </p>
 
+            <p>
+              The provider must include the game's hit rate and RTP in the
+              <code>config</code> message.
+            </p>
+
             <h3>Total bet</h3>
             <p>
               <code>config.totalBet</code> is the initial total stake for one
               spin reported by the provider for the selected game mode. Use a
               value from the <code>bets</code> array of the
               <code>gameModeData</code> entry identified by
-              <code>config.gameMode</code>. During setup, Top Spin may send
+              <code>config.gameMode</code>.
+            </p>
+            <p>
+              During setup, Top Spin may send
               <code class="protocol-label">action:setBet</code> to adjust the
               bet before the first spin. The provider confirms the new total bet
               with <code class="protocol-label">event:betChange</code>.
@@ -1693,7 +1700,7 @@ window.parent.postMessage(message, "*");</code></pre>
           <footer class="doc-footer">
             <div>
               <strong>Top Spin Front End Wrapper Protocol</strong
-              ><span>Documentation prototype · v4.5</span>
+              ><span>Documentation prototype · v4.6</span>
             </div>
             <a class="back-to-top" href="#welcome" hidden>Back to top ↑</a>
           </footer>
