@@ -6,6 +6,12 @@
     const navItems = Array.from(document.querySelectorAll(".nav-item"));
     const tocItems = Array.from(document.querySelectorAll(".toc a"));
     const sections = Array.from(document.querySelectorAll(".doc-section"));
+    const backToTop = document.querySelector(".back-to-top");
+    function updateBackToTop() {
+        backToTop.hidden = window.scrollY < 150;
+    }
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
 
     const savedTheme = localStorage.getItem("topspin-docs-theme");
     if (savedTheme) {

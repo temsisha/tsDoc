@@ -1,274 +1,676 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Top Spin Front End Wrapper Protocol documentation" />
-  <title>Top Spin Front End Wrapper Protocol</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261029-6" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#welcome" aria-label="Top Spin documentation home">
-        <span class="brand-mark">TS</span>
-        <span class="brand-name">Top Spin</span>
-        <span class="brand-divider"></span>
-        <span class="brand-docs">Docs</span>
-      </a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Top Spin Front End Wrapper Protocol documentation"
+    />
+    <title>Top Spin Front End Wrapper Protocol</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261029-7" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          class="brand"
+          href="#welcome"
+          aria-label="Top Spin documentation home"
+        >
+          <span class="brand-mark">TS</span>
+          <span class="brand-name">Top Spin</span>
+          <span class="brand-divider"></span>
+          <span class="brand-docs">Docs</span>
+        </a>
 
-      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search documentation">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-        <span>Search documentation...</span>
-      </button>
-
-      <div class="topbar-actions">
-        <span class="version">v4.5</span>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        <button
+          class="search-trigger"
+          id="searchTrigger"
+          type="button"
+          aria-label="Search documentation"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
+            />
+          </svg>
+          <span>Search documentation...</span>
         </button>
-        <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation">
-          <span></span><span></span><span></span>
-        </button>
+
+        <div class="topbar-actions">
+          <span class="version">v4.5</span>
+          <a
+            class="pdf-download"
+            href="output/pdf/Top_Spin_FE_Wrapper_Protocol_v4.5_Website.pdf"
+            download="Top_Spin_FE_Wrapper_Protocol_v4.5.pdf"
+            aria-label="Download PDF"
+          ><span class="pdf-download-label">Download </span>PDF</a>
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </button>
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            type="button"
+            aria-label="Open navigation"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="docs-shell">
-    <aside class="sidebar" id="sidebar">
-      <nav class="sidebar-nav" aria-label="Documentation navigation">
-        <div class="nav-group">
-          <div class="nav-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h5v-5h5v-5h6V4"/></svg><span>Getting started</span></div>
-          <a class="nav-item active" href="#welcome">Welcome</a>
-          <a class="nav-item" href="#overview">Integration overview</a>
-          <a class="nav-item" href="#how-it-works">How the wrapper works</a>
-          <a class="nav-item" href="#loading-game">Loading the game</a>
-          <a class="nav-item" href="#quick-start">Quick start</a>
-          <a class="nav-item" href="#initialization">Initialization flow</a>
+    <div class="docs-shell">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav" aria-label="Documentation navigation">
+          <div class="nav-group">
+            <div class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 20h5v-5h5v-5h6V4" /></svg
+              ><span>Getting started</span>
+            </div>
+            <a class="nav-item active" href="#welcome"
+              >Top Spin game integration</a
+            >
+            <a class="nav-item" href="#overview">Integration overview</a>
+            <a class="nav-item" href="#how-it-works">How the wrapper works</a>
+            <a class="nav-item" href="#loading-game"
+              >What happens when a game is opened?</a
+            >
+            <a class="nav-item" href="#quick-start">Quick start</a>
+            <a class="nav-item" href="#initialization">Initialization flow</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" /></svg
+              ><span>Communication</span>
+            </div>
+            <a class="nav-item" href="#receiving">Receiving messages</a>
+            <a class="nav-item" href="#sending">Sending messages</a>
+            <a class="nav-item" href="#message-structure">Message structure</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 7a9 9 0 1 0 1 8M20 3v5h-5" />
+                <path d="m10 8 6 4-6 4V8Z" /></svg
+              ><span>Game lifecycle</span>
+            </div>
+            <a class="nav-item" href="#regular-spin">Regular spin</a>
+            <a class="nav-item" href="#win-flow">Regular spin win</a>
+            <a class="nav-item" href="#free-games">Free Games</a>
+            <a class="nav-item" href="#balance-updates">Balance updates</a>
+            <a class="nav-item" href="#game-closing">Game closing</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"
+                />
+                <path d="M7 9h10M7 13h7" /></svg
+              ><span>Messages</span>
+            </div>
+            <a class="nav-item" href="#config">Config</a>
+            <a class="nav-item" href="#modes">Mode messages</a>
+            <a class="nav-item" href="#states">State messages</a>
+            <a class="nav-item" href="#events">Event messages</a>
+            <a class="nav-item" href="#actions">Top Spin actions</a>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"
+                /></svg
+              ><span>Reference</span>
+            </div>
+            <a class="nav-item" href="#complete-flow"
+              >Complete regular game flow</a
+            >
+            <a class="nav-item" href="#errors">Connection & errors</a>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Top Spin Front End Wrapper</span>
+          <span>Protocol v4.5</span>
         </div>
+      </aside>
 
-        <div class="nav-group">
-          <div class="nav-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg><span>Communication</span></div>
-          <a class="nav-item" href="#receiving">Receiving messages</a>
-          <a class="nav-item" href="#sending">Sending messages</a>
-          <a class="nav-item" href="#message-structure">Message structure</a>
-        </div>
+      <main class="content" id="content">
+        <article>
+          <section
+            class="doc-section hero-section"
+            id="welcome"
+            data-title="Welcome"
+          >
+            <div class="eyebrow">The Top Spin front end wrapper protocol</div>
+            <h1>Top Spin game integration</h1>
+            <p class="lead">
+              The Top Spin front end wrapper protocol enables communication
+              between a provider game and the embedding Top Spin wrapper through
+              the <code>window.postMessage()</code> Web API.
+            </p>
 
-        <div class="nav-group">
-          <div class="nav-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7a9 9 0 1 0 1 8M20 3v5h-5"/><path d="m10 8 6 4-6 4V8Z"/></svg><span>Game lifecycle</span></div>
-          <a class="nav-item" href="#regular-spin">Regular spin</a>
-          <a class="nav-item" href="#win-flow">Win flow</a>
-          <a class="nav-item" href="#free-games">Free Games</a>
-          <a class="nav-item" href="#balance-updates">Balance updates</a>
-          <a class="nav-item" href="#game-closing">Game closing</a>
-        </div>
-
-        <div class="nav-group">
-          <div class="nav-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M7 9h10M7 13h7"/></svg><span>Messages</span></div>
-          <a class="nav-item" href="#config">Config</a>
-          <a class="nav-item" href="#modes">Modes</a>
-          <a class="nav-item" href="#states">States</a>
-          <a class="nav-item" href="#events">Events</a>
-          <a class="nav-item" href="#actions">Actions</a>
-        </div>
-
-        <div class="nav-group">
-          <div class="nav-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span>Reference</span></div>
-          <a class="nav-item" href="#complete-flow">Complete message flow</a>
-          <a class="nav-item" href="#errors">Connection & errors</a>
-        </div>
-      </nav>
-
-      <div class="sidebar-footer">
-        <span>Top Spin Front End Wrapper</span>
-        <span>Protocol v4.5</span>
-      </div>
-    </aside>
-
-    <main class="content" id="content">
-      <article>
-        <section class="doc-section hero-section" id="welcome" data-title="Welcome">
-          <div class="eyebrow">TOP SPIN Front End WRAPPER PROTOCOL</div>
-          <h1>Top Spin game integration</h1>
-          <p class="lead">The Top Spin Front End Wrapper Protocol enables communication between a provider game frontend and the embedding Top Spin wrapper through the <code>window.postMessage()</code> Web API.</p>
-
-          <div class="hero-actions">
-            <a class="primary-button" href="#quick-start">Quick start <span>→</span></a>
-            <a class="secondary-button" href="#complete-flow">Complete message flow</a>
-          </div>
-
-          <div class="info-card accent-card">
-            <div class="info-icon">i</div>
-            <div>
-              <strong>Game Front End drives initialization</strong>
-              <p>The game starts Wrapper Protocol communication by sending <code class="protocol-label">mode:init</code>. Top Spin does not send an initialization command before this message.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#quick-start"
+                >Quick start <span>→</span></a
+              >
+              <a class="secondary-button" href="#complete-flow"
+                >Complete message flow</a
+              >
             </div>
-          </div>
-        </section>
 
-        <section class="doc-section" id="overview" data-title="Integration overview">
-          <div class="section-kicker">Getting started</div>
-          <h2>Integration overview</h2>
-          <p>Communication is bidirectional. The provider game Front End sends its current modes, states and events to Top Spin, while Top Spin sends actions to the provider game Front End when it needs the game to perform an operation.</p>
+            <div class="info-card accent-card">
+              <div class="info-icon">i</div>
+              <div>
+                <strong>Provider game front end drives initialization</strong>
+                <p>
+                  The game starts Wrapper Protocol communication by sending
+                  <code class="protocol-label">mode:init</code>. Top Spin does
+                  not send an initialization command before this message.
+                </p>
+              </div>
+            </div>
+          </section>
 
-          <div class="direction-grid">
-            <div class="direction-card">
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M7 9h10M7 13h7"/></svg>
-              <span class="direction-tag outgoing">GAME Front End → TOP SPIN</span>
-              <h3>Game messages</h3>
-              <p>Configuration, modes, states and events describe the current state of the game.</p>
-              <div class="chip-row"><span>config</span><span>mode</span><span>state</span><span>event</span></div>
-            </div>
-            <div class="direction-card">
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg>
-              <span class="direction-tag incoming">TOP SPIN → GAME Front End</span>
-              <h3>Top Spin commands</h3>
-              <p>Actions request an operation from the game, such as changing the bet or starting a spin.</p>
-              <div class="chip-row"><span>action</span></div>
-            </div>
-          </div>
-        </section>
+          <section
+            class="doc-section"
+            id="overview"
+            data-title="Integration overview"
+          >
+            <div class="section-kicker">Getting started</div>
+            <h2>Integration overview</h2>
+            <p>
+              Communication is bidirectional. The provider game front end sends
+              its current modes, states and events to Top Spin, while Top Spin
+              sends actions to the provider game front end when it needs the
+              game to perform an operation.
+            </p>
 
-        <section class="doc-section" id="how-it-works" data-title="How the wrapper works">
-          <div class="section-kicker">Getting started</div>
-          <h2>How the wrapper works — from zero</h2>
-          <p class="lead-small">Top Spin and the provider game are two separate applications. The provider game runs inside an <code>iframe</code> created by the Top Spin wrapper. The Wrapper Protocol is simply the language they use to tell each other what is happening.</p>
+            <div class="direction-grid">
+              <div class="direction-card">
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"
+                  />
+                  <path d="M7 9h10M7 13h7" />
+                </svg>
+                <span class="direction-tag outgoing"
+                  >GAME Front End → TOP SPIN</span
+                >
+                <h3>Game messages</h3>
+                <p>
+                  Configuration, modes, states and events describe the game and
+                  its current state.
+                </p>
+                <div class="chip-row">
+                  <span>config</span><span>mode</span><span>state</span
+                  ><span>event</span>
+                </div>
+              </div>
+              <div class="direction-card">
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z" />
+                </svg>
+                <span class="direction-tag incoming"
+                  >TOP SPIN → GAME Front End</span
+                >
+                <h3>Top Spin commands</h3>
+                <p>
+                  Actions request an operation from the game, such as changing
+                  the bet or starting a spin.
+                </p>
+                <div class="chip-row"><span>action</span></div>
+              </div>
+            </div>
+          </section>
 
-          <div class="plain-language-card">
-            <div class="plain-language-title">The simplest possible explanation</div>
-            <div class="plain-language-flow">
-              <div><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg><b>Top Spin</b><span>Creates the place where the game will run and controls the surrounding UI.</span></div>
-              <span class="big-arrow">→</span>
-              <div><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8h9a4 4 0 0 1 3.9 3.1l1.1 5a2.5 2.5 0 0 1-4.2 2.3L15 16H9l-2.3 2.4a2.5 2.5 0 0 1-4.2-2.3l1.1-5A4 4 0 0 1 7.5 8Z"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01"/></svg><b>Provider game</b><span>Loads inside the iframe, loads its own assets and starts itself.</span></div>
-              <span class="big-arrow">→</span>
-              <div><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg><b>Wrapper Protocol</b><span>Keeps both sides synchronized using <code>postMessage()</code>.</span></div>
-            </div>
-          </div>
+          <section
+            class="doc-section"
+            id="how-it-works"
+            data-title="How the wrapper works"
+          >
+            <div class="section-kicker">Getting started</div>
+            <h2>How the wrapper works</h2>
+            <p class="lead-small">
+              Top Spin and the provider game are two separate applications. The
+              provider game runs inside an <code>iframe</code> created by the
+              Top Spin wrapper. The Wrapper Protocol is simply the language they
+              use to tell each other what is happening.
+            </p>
 
-          <h3>Who is responsible for what?</h3>
-          <div class="responsibility-grid">
-            <div class="responsibility-card ts-card">
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
-              <span class="responsibility-label">TOP SPIN</span>
-              <h4>The host / wrapper</h4>
-              <p>Top Spin opens the provider game, shows its own loader and UI, listens for messages from the game and sends actions when the player uses Top Spin controls.</p>
-              <ul>
-                <li>Creates the game <code>iframe</code></li>
-                <li>Shows the Top Spin preloader while the iframe is loading</li>
-                <li>Receives <code>config</code>, <code>mode</code>, <code>state</code> and <code>event</code> messages</li>
-                <li>Sends <code>action</code> messages to the provider game</li>
-                <li>Keeps Top Spin UI synchronized with the provider game</li>
-              </ul>
+            <div class="plain-language-card">
+              <div class="plain-language-title">
+                The simplest possible explanation
+              </div>
+              <div class="plain-language-flow">
+                <div>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18M7 6.5h.01M10 6.5h.01" /></svg
+                  ><b>Top Spin</b
+                  ><span
+                    >Creates the place where the game will run and controls the
+                    surrounding UI.</span
+                  >
+                </div>
+                <span class="big-arrow">→</span>
+                <div>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7.5 8h9a4 4 0 0 1 3.9 3.1l1.1 5a2.5 2.5 0 0 1-4.2 2.3L15 16H9l-2.3 2.4a2.5 2.5 0 0 1-4.2-2.3l1.1-5A4 4 0 0 1 7.5 8Z"
+                    />
+                    <path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01" /></svg
+                  ><b>Provider game</b
+                  ><span
+                    >Loads inside the iframe, loads its own assets and starts
+                    itself.</span
+                  >
+                </div>
+                <span class="big-arrow">→</span>
+                <div>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" /></svg
+                  ><b>Wrapper Protocol</b
+                  ><span
+                    >Keeps both sides synchronized using
+                    <code>postMessage()</code>.</span
+                  >
+                </div>
+              </div>
             </div>
-            <div class="responsibility-card provider-card">
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8h9a4 4 0 0 1 3.9 3.1l1.1 5a2.5 2.5 0 0 1-4.2 2.3L15 16H9l-2.3 2.4a2.5 2.5 0 0 1-4.2-2.3l1.1-5A4 4 0 0 1 7.5 8Z"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01"/></svg>
-              <span class="responsibility-label">PROVIDER GAME</span>
-              <h4>The actual game</h4>
-              <p>The provider owns the game application inside the iframe. It loads its assets, initializes the game and reports its current status to Top Spin.</p>
-              <ul>
-                <li>Loads game code, graphics, sounds and other provider assets</li>
-                <li>Starts Wrapper Protocol communication with <code class="protocol-label">mode:init</code></li>
-                <li>Sends the game <code>config</code></li>
-                <li>Reports modes, states, balance, bet and wins</li>
-                <li>Executes actions requested by Top Spin</li>
-              </ul>
-            </div>
-          </div>
 
-          <div class="callout neutral-callout">
-            <div class="callout-icon">i</div>
-            <div>
-              <strong>The Wrapper Protocol does not load the game</strong>
-              <p>The iframe and provider application are responsible for loading the game. The protocol is the communication layer between the already running provider game and Top Spin.</p>
+            <h3>Who is responsible for what?</h3>
+            <div class="responsibility-grid">
+              <div class="responsibility-card ts-card">
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+                </svg>
+                <span class="responsibility-label">TOP SPIN</span>
+                <h4>The host / wrapper</h4>
+                <p>
+                  Top Spin opens the provider game, shows its own loader and UI,
+                  listens for messages from the game and sends actions when the
+                  player uses Top Spin controls.
+                </p>
+                <ul>
+                  <li>Creates the game <code>iframe</code></li>
+                  <li>
+                    Shows the Top Spin preloader while the iframe is loading
+                  </li>
+                  <li>
+                    Receives <code>config</code>, <code>mode</code>,
+                    <code>state</code> and <code>event</code> messages
+                  </li>
+                  <li>
+                    Sends <code>action</code> messages to the provider game
+                  </li>
+                  <li>Keeps Top Spin UI synchronized with the provider game</li>
+                </ul>
+              </div>
+              <div class="responsibility-card provider-card">
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.5 8h9a4 4 0 0 1 3.9 3.1l1.1 5a2.5 2.5 0 0 1-4.2 2.3L15 16H9l-2.3 2.4a2.5 2.5 0 0 1-4.2-2.3l1.1-5A4 4 0 0 1 7.5 8Z"
+                  />
+                  <path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01" />
+                </svg>
+                <span class="responsibility-label">PROVIDER GAME</span>
+                <h4>The actual game</h4>
+                <p>
+                  The provider owns the game application inside the iframe. It
+                  loads its assets, initializes the game and reports its current
+                  status to Top Spin.
+                </p>
+                <ul>
+                  <li>
+                    Loads game code, graphics, sounds and other provider assets
+                  </li>
+                  <li>
+                    Starts Wrapper Protocol communication with
+                    <code class="protocol-label">mode:init</code>
+                  </li>
+                  <li>Sends the game <code>config</code></li>
+                  <li>Reports modes, states, balance, bet and wins</li>
+                  <li>Executes actions requested by Top Spin</li>
+                </ul>
+              </div>
             </div>
-          </div>
-        </section>
 
-        <section class="doc-section" id="loading-game" data-title="Loading the game">
-          <div class="section-kicker">Getting started</div>
-          <h2>What happens when a game is opened?</h2>
-          <p>This is the startup process from the moment Top Spin receives the game URL until the provider game is ready for the first spin.</p>
+            <div class="callout neutral-callout">
+              <div class="callout-icon">i</div>
+              <div>
+                <strong>The Wrapper Protocol does not load the game</strong>
+                <p>
+                  The iframe and provider application are responsible for
+                  loading the game. The protocol is the communication layer
+                  between the already running provider game and Top Spin.
+                </p>
+              </div>
+            </div>
+          </section>
 
-          <div class="startup-timeline">
-            <div class="startup-step ts-side">
-              <span class="startup-number">1</span>
-              <div><span class="side-pill">TOP SPIN</span><h3>Top Spin prepares the game screen</h3><p>Top Spin creates its preloader and starts the loading animation. At this point the provider game has not started Wrapper Protocol communication yet.</p></div>
-            </div>
-            <div class="startup-step ts-side">
-              <span class="startup-number">2</span>
-              <div><span class="side-pill">TOP SPIN</span><h3>Top Spin creates the iframe</h3><p>Top Spin creates an <code>iframe</code> using the provider's game URL and adds it to the page. The browser now starts loading the provider application.</p></div>
-            </div>
-            <div class="startup-step provider-side">
-              <span class="startup-number">3</span>
-              <div><span class="side-pill">PROVIDER</span><h3>The provider application loads</h3><p>The provider's HTML/JavaScript application starts loading inside the iframe. The provider is responsible for its own game assets — for example scripts, textures, images, fonts, audio and game data.</p></div>
-            </div>
-            <div class="startup-step ts-side">
-              <span class="startup-number">4</span>
-              <div><span class="side-pill">TOP SPIN</span><h3>The iframe reports that it loaded</h3><p>Top Spin handles the iframe <code>load</code> event, stops its preloader and removes the spinner. A provider may still perform additional asynchronous loading internally after this browser event.</p></div>
-            </div>
-            <div class="startup-step provider-side important-step">
-              <span class="startup-number">5</span>
-              <div><span class="side-pill">PROVIDER</span><h3>The game starts the Wrapper Protocol</h3><p>When the provider game is initialized and ready to be played, it sends <code class="protocol-label">mode:init</code>. <strong>Top Spin does not send an initial Wrapper Protocol command before this.</strong></p><code class="inline-message">{"mode":{"name":"init","data":{}}}</code></div>
-            </div>
-            <div class="startup-step provider-side">
-              <span class="startup-number">6</span>
-              <div><span class="side-pill">PROVIDER</span><h3>The game sends its configuration</h3><p>Immediately after initialization, the provider sends the <code>config</code> message. Top Spin uses it to learn how this game works: current game mode, number of lines, available bets and other configuration data.</p><code class="inline-message">{"config":{...}}</code></div>
-            </div>
-            <div class="startup-step provider-side">
-              <span class="startup-number">7</span>
-              <div><span class="side-pill">PROVIDER</span><h3>The game says it is ready</h3><p>After configuration, the provider sends <code class="protocol-label">mode:ready</code>. This tells Top Spin that initialization is complete.</p><code class="inline-message">{"mode":{"name":"ready","data":{}}}</code></div>
-            </div>
-            <div class="startup-step provider-side">
-              <span class="startup-number">8</span>
-              <div><span class="side-pill">PROVIDER</span><h3>The game enters the pre-spin state</h3><p>The provider sends the <code class="protocol-label">state:beforeSpin</code>, including the current balance. Top Spin now knows that the game is in the normal state before a spin.</p><code class="inline-message">{"state":{"name":"beforeSpin","data":{"balance":1000}}}</code></div>
-            </div>
-            <div class="startup-step ready-step">
-              <span class="startup-number">✓</span>
-              <div><span class="side-pill">READY</span><h3>Initialization is complete</h3><p>Both applications are now synchronized. Top Spin can send actions and the provider game can continue reporting state and event changes.</p></div>
-            </div>
-          </div>
+          <section
+            class="doc-section"
+            id="loading-game"
+            data-title="Loading the game"
+          >
+            <div class="section-kicker">Getting started</div>
+            <h2>What happens when a game is opened?</h2>
+            <p>
+              This is the startup process from the moment Top Spin receives the
+              game URL until the provider game is ready for the first spin.
+            </p>
 
-          <h3>What is happening while assets are loading?</h3>
-          <div class="comparison-table">
-            <div class="comparison-head"><span>Top Spin</span><span>Provider game</span></div>
-            <div class="comparison-row"><span>Shows the Top Spin loading spinner.</span><span>Browser loads the provider URL inside the iframe.</span></div>
-            <div class="comparison-row"><span>Waits for the iframe and incoming Wrapper Protocol messages.</span><span>Loads and initializes its own scripts, graphics, sounds and game resources.</span></div>
-            <div class="comparison-row"><span>Does <strong>not</strong> need to send an initial protocol action.</span><span>When its wrapper is initialized, sends <code class="protocol-label">mode:init</code>.</span></div>
-            <div class="comparison-row"><span>Processes the received configuration.</span><span>Sends <code>config</code>, then <code class="protocol-label">mode:ready</code> and the <code class="protocol-label">state:beforeSpin</code>.</span></div>
-          </div>
+            <div class="startup-timeline">
+              <div class="startup-step ts-side">
+                <span class="startup-number">1</span>
+                <div>
+                  <span class="side-pill">TOP SPIN</span>
+                  <h3>Top Spin prepares the game screen</h3>
+                  <p>
+                    Top Spin creates its preloader and starts the loading
+                    animation. At this point the provider game has not started
+                    Wrapper Protocol communication yet.
+                  </p>
+                </div>
+              </div>
+              <div class="startup-step ts-side">
+                <span class="startup-number">2</span>
+                <div>
+                  <span class="side-pill">TOP SPIN</span>
+                  <h3>Top Spin creates the iframe</h3>
+                  <p>
+                    Top Spin creates an <code>iframe</code> using the provider's
+                    game URL and adds it to the page. The browser now starts
+                    loading the provider application.
+                  </p>
+                </div>
+              </div>
+              <div class="startup-step provider-side">
+                <span class="startup-number">3</span>
+                <div>
+                  <span class="side-pill">PROVIDER</span>
+                  <h3>The provider application loads</h3>
+                  <p>
+                    The provider's HTML/JavaScript application starts loading
+                    inside the iframe. The provider is responsible for its own
+                    game assets — for example scripts, textures, images, fonts,
+                    audio and game data.
+                  </p>
+                </div>
+              </div>
+              <div class="startup-step ts-side">
+                <span class="startup-number">4</span>
+                <div>
+                  <span class="side-pill">TOP SPIN</span>
+                  <h3>The iframe reports that it loaded</h3>
+                  <p>
+                    Top Spin handles the iframe <code>load</code> event, stops
+                    its preloader and removes the spinner. A provider may still
+                    perform additional asynchronous loading internally after
+                    this browser event.
+                  </p>
+                </div>
+              </div>
+              <div class="startup-step provider-side important-step">
+                <span class="startup-number">5</span>
+                <div>
+                  <span class="side-pill">PROVIDER</span>
+                  <h3>The game starts the Wrapper Protocol</h3>
+                  <p>
+                    When the provider game is initialized and ready to be
+                    played, it sends
+                    <code class="protocol-label">mode:init</code>.
+                    <strong
+                      >Top Spin does not send an initial Wrapper Protocol
+                      command before this.</strong
+                    >
+                  </p>
+                  <code class="inline-message"
+                    >{"mode":{"name":"init","data":{}}}</code
+                  >
+                </div>
+              </div>
+              <div class="startup-step provider-side">
+                <span class="startup-number">6</span>
+                <div>
+                  <span class="side-pill">PROVIDER</span>
+                  <h3>The game sends its configuration</h3>
+                  <p>
+                    Immediately after initialization, the provider sends the
+                    <code>config</code> message. Top Spin uses it to learn how
+                    this game works: current game mode, number of lines,
+                    available bets and other configuration data.
+                  </p>
+                  <code class="inline-message">{"config":{...}}</code>
+                </div>
+              </div>
+              <div class="startup-step provider-side">
+                <span class="startup-number">7</span>
+                <div>
+                  <span class="side-pill">PROVIDER</span>
+                  <h3>The game says it is ready</h3>
+                  <p>
+                    After configuration, the provider sends
+                    <code class="protocol-label">mode:ready</code>. This tells
+                    Top Spin that initialization is complete.
+                  </p>
+                  <code class="inline-message"
+                    >{"mode":{"name":"ready","data":{}}}</code
+                  >
+                </div>
+              </div>
+              <div class="startup-step provider-side">
+                <span class="startup-number">8</span>
+                <div>
+                  <span class="side-pill">PROVIDER</span>
+                  <h3>The game enters the pre-spin state</h3>
+                  <p>
+                    The provider sends the
+                    <code class="protocol-label">state:beforeSpin</code>,
+                    including the current balance. Top Spin now knows that the
+                    game is in the normal state before a spin.
+                  </p>
+                  <code class="inline-message"
+                    >{"state":{"name":"beforeSpin","data":{"balance":1000}}}</code
+                  >
+                </div>
+              </div>
+              <div class="startup-step ready-step">
+                <span class="startup-number">✓</span>
+                <div>
+                  <span class="side-pill">READY</span>
+                  <h3>Initialization is complete</h3>
+                  <p>
+                    Both applications are now synchronized. Top Spin can send
+                    actions and the provider game can continue reporting state
+                    and event changes.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-          <div class="callout warning-callout">
-            <div class="callout-icon">!</div>
-            <div><strong>Iframe loading and protocol initialization are separate processes</strong><p>The browser's iframe <code>load</code> event and <code class="protocol-label">mode:init</code> are different things. The first belongs to browser/page loading. <code class="protocol-label">mode:init</code> belongs to the Top Spin Wrapper Protocol and must be sent by the provider game.</p></div>
-          </div>
+            <h3>What is happening while assets are loading?</h3>
+            <div class="comparison-table">
+              <div class="comparison-head">
+                <span>Top Spin</span><span>Provider game</span>
+              </div>
+              <div class="comparison-row">
+                <span>Shows the Top Spin loading spinner.</span
+                ><span>Browser loads the provider URL inside the iframe.</span>
+              </div>
+              <div class="comparison-row">
+                <span
+                  >Waits for the iframe and incoming Wrapper Protocol
+                  messages.</span
+                ><span
+                  >Loads and initializes its own scripts, graphics, sounds and
+                  game resources.</span
+                >
+              </div>
+              <div class="comparison-row">
+                <span
+                  >Does <strong>not</strong> need to send an initial protocol
+                  action.</span
+                ><span
+                  >When the game is initialized, sends
+                  <code class="protocol-label">mode:init</code>.</span
+                >
+              </div>
+              <div class="comparison-row">
+                <span>Processes the received configuration.</span
+                ><span
+                  >Sends <code>config</code>, then
+                  <code class="protocol-label">mode:ready</code> and the
+                  <code class="protocol-label">state:beforeSpin</code>.</span
+                >
+              </div>
+            </div>
 
-          <h3>After initialization: who talks first?</h3>
-          <p>Once the provider game is ready, communication becomes bidirectional. For example, when the player starts a spin through Top Spin, Top Spin sends an <code>action</code>. The provider executes it and reports what happens using <code>mode</code>, <code>state</code> and <code>event</code> messages.</p>
-          <div class="mini-conversation">
-            <div class="conversation-line ts-msg"><b>Top Spin</b><code>action: spin</code><span>→ Request spin.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">mode:spin</code><span>→ Spin mode started.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">state:spinning</code><span>→ Reels/game are spinning.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">mode:win</code><span>→ Optional: this spin has a win.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">event:increaseWin</code><span>→ Reports the cumulative win.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">mode:ready</code><span>→ Spin flow is finished.</span></div>
-            <div class="conversation-line provider-msg"><b>Provider</b><code class="protocol-label">state:beforeSpin</code><span>→ Ready for the next spin.</span></div>
-          </div>
-        </section>
+            <div class="callout warning-callout">
+              <div class="callout-icon">!</div>
+              <div>
+                <strong
+                  >Iframe loading and protocol initialization are separate
+                  processes</strong
+                >
+                <p>
+                  The browser's iframe <code>load</code> event and
+                  <code class="protocol-label">mode:init</code> are different
+                  things. The first belongs to browser/page loading.
+                  <code class="protocol-label">mode:init</code> belongs to the
+                  Top Spin Wrapper Protocol and must be sent by the provider
+                  game.
+                </p>
+              </div>
+            </div>
 
-        <section class="doc-section" id="quick-start" data-title="Quick start">
-          <div class="section-kicker">Getting started</div>
-          <h2>Quick start</h2>
-          <p>The browser <code>message</code> event receives Top Spin commands, while <code>window.postMessage()</code> sends Wrapper Protocol messages back to Top Spin.</p>
+            <h3>After initialization: who talks first?</h3>
+            <p>
+              Once the provider game is ready, communication becomes
+              bidirectional. For example, when the player starts a spin through
+              Top Spin, Top Spin sends an <code>action</code>. The provider
+              executes it and reports what happens using <code>mode</code>,
+              <code>state</code> and <code>event</code> messages.
+            </p>
+            <div class="mini-conversation">
+              <div class="conversation-line ts-msg">
+                <b>Top Spin</b><code>action: startSpin</code
+                ><span>→ Request spin.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b><code class="protocol-label">mode:spin</code
+                ><span>→ Spin mode started.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b><code class="protocol-label">state:spinning</code
+                ><span>→ Reels/game are spinning.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b><code class="protocol-label">mode:win</code
+                ><span>→ Optional: this spin has a win.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b
+                ><code class="protocol-label">event:increaseWin</code
+                ><span>→ Reports the cumulative win.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b><code class="protocol-label">mode:ready</code
+                ><span>→ Spin flow is finished.</span>
+              </div>
+              <div class="conversation-line provider-msg">
+                <b>Provider</b
+                ><code class="protocol-label">state:beforeSpin</code
+                ><span>→ Ready for the next spin.</span>
+              </div>
+            </div>
+          </section>
 
-          <h3 id="receiving">Receiving messages from Top Spin</h3>
-          <div class="code-block">
-            <div class="code-header"><span>JavaScript</span><button class="copy-button">Copy</button></div>
-            <pre><code>window.addEventListener("message", function(e) {
+          <section
+            class="doc-section"
+            id="quick-start"
+            data-title="Quick start"
+          >
+            <div class="section-kicker">Getting started</div>
+            <h2>Quick start</h2>
+            <p>
+              The provider game receives Top Spin commands through the browser
+              <code>message</code> event and sends Wrapper Protocol messages
+              back through <code>window.parent.postMessage()</code>.
+            </p>
+
+            <h3 id="receiving">Receiving messages from Top Spin</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span>JavaScript</span><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>window.addEventListener("message", function(e) {
     try {
         var data = JSON.parse(e.data);
 
@@ -277,12 +679,14 @@
         }
     } catch (e) {}
 });</code></pre>
-          </div>
+            </div>
 
-          <h3 id="sending">Sending messages to Top Spin</h3>
-          <div class="code-block">
-            <div class="code-header"><span>JavaScript</span><button class="copy-button">Copy</button></div>
-            <pre><code>var message;
+            <h3 id="sending">Sending messages to Top Spin</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span>JavaScript</span><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>var message;
 
 // Wrapper Protocol JSON message
 message = JSON.stringify({
@@ -292,92 +696,228 @@ message = JSON.stringify({
     }
 });
 
-window.postMessage(message, "*");</code></pre>
-          </div>
-        </section>
-
-        <section class="doc-section" id="initialization" data-title="Initialization flow">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Initialization flow</h2>
-          <p>When the game is opened, the game Front End initiates the Wrapper Protocol. The required startup sequence is:</p>
-
-          <div class="flow-sequence" aria-label="Initialization sequence">
-            <div class="flow-node">
-              <span class="flow-step">01</span>
-              <strong class="protocol-label">mode:init</strong>
-              <small>Game Front End initializes</small>
+window.parent.postMessage(message, "*");</code></pre>
             </div>
-            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></span>
-            <div class="flow-node">
-              <span class="flow-step">02</span>
-              <strong class="config-label">config</strong>
-              <small>Game configuration</small>
+            <p>
+              If the Top Spin origin is known in advance, use that origin as the
+              second argument.
+            </p>
+          </section>
+
+          <section
+            class="doc-section"
+            id="initialization"
+            data-title="Initialization flow"
+          >
+            <div class="section-kicker">Getting started</div>
+            <h2>Initialization flow</h2>
+            <p>
+              When the game is opened, the provider game front end initiates the
+              Wrapper Protocol. The required startup sequence is:
+            </p>
+
+            <div class="flow-sequence" aria-label="Initialization sequence">
+              <div class="flow-node">
+                <span class="flow-step">01</span>
+                <strong class="protocol-label">mode:init</strong>
+                <small>Provider game front end initializes</small>
+              </div>
+              <span class="flow-arrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+              ></span>
+              <div class="flow-node">
+                <span class="flow-step">02</span>
+                <strong class="config-label">config</strong>
+                <small>Game configuration</small>
+              </div>
+              <span class="flow-arrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+              ></span>
+              <div class="flow-node">
+                <span class="flow-step">03</span>
+                <strong class="protocol-label">mode:ready</strong>
+                <small>Game is ready</small>
+              </div>
+              <span class="flow-arrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+              ></span>
+              <div class="flow-node">
+                <span class="flow-step">04</span>
+                <strong class="protocol-label">state:beforeSpin</strong>
+                <small>Ready for first spin</small>
+              </div>
             </div>
-            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></span>
-            <div class="flow-node">
-              <span class="flow-step">03</span>
-              <strong class="protocol-label">mode:ready</strong>
-              <small>Game is ready</small>
+            <p>
+              If the provider reports the active multiplier for a dynamic
+              extra/double bet feature during initialization, it sends
+              <code class="protocol-label">event:gameModeChange</code> after
+              <code>config</code> and before
+              <code class="protocol-label">mode:ready</code>.
+            </p>
+
+            <div class="callout warning-callout">
+              <div class="callout-icon">!</div>
+              <div>
+                <strong
+                  >The provider game initiates protocol communication</strong
+                >
+                <p>
+                  Before <code class="protocol-label">mode:init</code>, the
+                  provider game should not wait for an action from Top Spin. The
+                  first Wrapper Protocol message is sent by the provider game
+                  Front End.
+                </p>
+              </div>
             </div>
-            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></span>
-            <div class="flow-node">
-              <span class="flow-step">04</span>
-              <strong class="protocol-label">state:beforeSpin</strong>
-              <small>Ready for first spin</small>
+
+            <div class="sequence-panel">
+              <div class="sequence-head">
+                <span>Provider game front end</span>
+                <span>Top Spin</span>
+              </div>
+              <div class="sequence-row">
+                <span>Game opened</span
+                ><span class="sequence-line"
+                  ><b class="protocol-label">mode:init</b><i>→</i></span
+                ><span>Wrapper initialization</span>
+              </div>
+              <div class="sequence-row">
+                <span>Configuration sent</span
+                ><span class="sequence-line"><b>config</b><i>→</i></span
+                ><span>Game data processing</span>
+              </div>
+              <div class="sequence-row">
+                <span>Multiplier reported · if applicable</span
+                ><span class="sequence-line"
+                  ><b class="protocol-label">event:gameModeChange</b
+                  ><i>→</i></span
+                ><span>Available bets updated</span>
+              </div>
+              <div class="sequence-row">
+                <span>Game ready</span
+                ><span class="sequence-line"
+                  ><b class="protocol-label">mode:ready</b><i>→</i></span
+                ><span>Ready state</span>
+              </div>
+              <div class="sequence-row">
+                <span>Pre-spin state</span
+                ><span class="sequence-line"
+                  ><b class="protocol-label">state:beforeSpin</b><i>→</i></span
+                ><span>Normal play available</span>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div class="callout warning-callout">
-            <div class="callout-icon">!</div>
-            <div>
-              <strong>The provider game initiates protocol communication</strong>
-              <p>Before <code class="protocol-label">mode:init</code>, the provider game should not wait for an action from Top Spin. The first Wrapper Protocol message is sent by the provider game Front End.</p>
+          <section
+            class="doc-section"
+            id="message-structure"
+            data-title="Message structure"
+          >
+            <div class="section-kicker">Communication</div>
+            <h2>Message structure</h2>
+            <p>
+              Each Wrapper Protocol message is a JSON object sent as a string.
+              After parsing, the object's top-level property identifies the
+              message category.
+            </p>
+
+            <div class="message-table-wrap">
+              <table class="message-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Direction</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>config</code></td>
+                    <td>
+                      <span class="direction-mini out"
+                        >Provider game front end → Top Spin</span
+                      >
+                    </td>
+                    <td>Provides game configuration.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mode</code></td>
+                    <td>
+                      <span class="direction-mini out"
+                        >Provider game front end → Top Spin</span
+                      >
+                    </td>
+                    <td>Describes the current high-level game mode.</td>
+                  </tr>
+                  <tr>
+                    <td><code>state</code></td>
+                    <td>
+                      <span class="direction-mini out"
+                        >Provider game front end → Top Spin</span
+                      >
+                    </td>
+                    <td>Describes the current provider game state.</td>
+                  </tr>
+                  <tr>
+                    <td><code>event</code></td>
+                    <td>
+                      <span class="direction-mini out"
+                        >Provider game front end → Top Spin</span
+                      >
+                    </td>
+                    <td>Reports changes such as balance, bet or win.</td>
+                  </tr>
+                  <tr>
+                    <td><code>action</code></td>
+                    <td>
+                      <span class="direction-mini in"
+                        >Top Spin → provider game front end</span
+                      >
+                    </td>
+                    <td>
+                      Requests an operation from the provider game front end.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </div>
+          </section>
 
-          <div class="sequence-panel">
-            <div class="sequence-head">
-              <span>Game Front End</span>
-              <span>Top Spin</span>
-            </div>
-            <div class="sequence-row"><span>Game opened</span><span class="sequence-line"><b class="protocol-label">mode:init</b><i>→</i></span><span>Wrapper initialization</span></div>
-            <div class="sequence-row"><span>Configuration sent</span><span class="sequence-line"><b>config</b><i>→</i></span><span>Game data processing</span></div>
-            <div class="sequence-row"><span>Game ready</span><span class="sequence-line"><b class="protocol-label">mode:ready</b><i>→</i></span><span>Ready state</span></div>
-            <div class="sequence-row"><span>Pre-spin state</span><span class="sequence-line"><b class="protocol-label">state:beforeSpin</b><i>→</i></span><span>Normal play available</span></div>
-          </div>
-        </section>
+          <section class="doc-section" id="config" data-title="Config">
+            <div class="section-kicker">Messages</div>
+            <h2>Config</h2>
+            <p>
+              The config message is sent by the provider game front end after
+              <code class="protocol-label">mode:init</code>. It provides Top
+              Spin with game configuration such as total bet, active lines, game
+              mode and the available bets for each game mode.
+            </p>
 
-        <section class="doc-section" id="message-structure" data-title="Message structure">
-          <div class="section-kicker">Communication</div>
-          <h2>Message structure</h2>
-          <p>Wrapper Protocol messages are JSON objects. The top-level property identifies the message category.</p>
+            <h3>Total bet</h3>
+            <p>
+              <code>config.totalBet</code> is the initial total stake for one
+              spin reported by the provider for the selected game mode. Use a
+              value from the <code>bets</code> array of the
+              <code>gameModeData</code> entry identified by
+              <code>config.gameMode</code>. During setup, Top Spin may send
+              <code class="protocol-label">action:setBet</code> to adjust the
+              bet before the first spin. The provider confirms the new total bet
+              with <code class="protocol-label">event:betChange</code>.
+            </p>
+            <p>
+              For example, if the total stake consists of 5 active lines at 10
+              per line, set <code>totalBet</code> to <code>50</code>.
+            </p>
 
-          <div class="message-table-wrap">
-            <table class="message-table">
-              <thead><tr><th>Type</th><th>Direction</th><th>Purpose</th></tr></thead>
-              <tbody>
-                <tr><td><code>config</code></td><td><span class="direction-mini out">Game Provider → Top Spin</span></td><td>Provides game configuration.</td></tr>
-                <tr><td><code>mode</code></td><td><span class="direction-mini out">Game Provider → Top Spin</span></td><td>Describes the current high-level game mode.</td></tr>
-                <tr><td><code>state</code></td><td><span class="direction-mini out">Game Provider → Top Spin</span></td><td>Describes the current provider game state.</td></tr>
-                <tr><td><code>event</code></td><td><span class="direction-mini out">Game Provider → Top Spin</span></td><td>Reports changes such as balance, bet or win.</td></tr>
-                <tr><td><code>action</code></td><td><span class="direction-mini in">Top Spin → Game Provider</span></td><td>Requests an operation from the provider game Front End.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="doc-section" id="config" data-title="Config">
-          <div class="section-kicker">Messages</div>
-          <h2>Config</h2>
-          <p>The config message is sent by the provider game Front End after <code class="protocol-label">mode:init</code>. It provides Top Spin with game configuration such as total bet, active lines, game mode and the available bets for each game mode.</p>
-
-          <h3>Total bet</h3>
-          <p><code>config.totalBet</code> is the initial total stake for one spin reported by the provider for the selected game mode. Use a value from the <code>bets</code> array of the <code>gameModeData</code> entry identified by <code>config.gameMode</code>. Top Spin may adjust the bet during setup.</p>
-          <p>For example, if the total stake consists of 5 active lines at 10 per line, set <code>totalBet</code> to <code>50</code>.</p>
-
-          <div class="code-block">
-            <div class="code-header"><span>Example · FIXED_LINES · fixed 5 lines</span><button class="copy-button">Copy</button></div>
-            <pre><code>{
+            <div class="code-block">
+              <div class="code-header">
+                <span>Example · FIXED_LINES · fixed 5 lines</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{
   "config": {
     "hitRateInfo": "1:13204807",
     "RTP": "95.13%",
@@ -393,11 +933,14 @@ window.postMessage(message, "*");</code></pre>
     ]
   }
 }</code></pre>
-          </div>
+            </div>
 
-          <div class="code-block">
-            <div class="code-header"><span>Example · MULTI_LINES · multiple selectable lines</span><button class="copy-button">Copy</button></div>
-            <pre><code>{
+            <div class="code-block">
+              <div class="code-header">
+                <span>Example · MULTI_LINES · multiple selectable lines</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{
   "config": {
     "hitRateInfo": "1:13204807",
     "RTP": "95.13%",
@@ -413,82 +956,188 @@ window.postMessage(message, "*");</code></pre>
     ]
   }
 }</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="modes" data-title="Modes">
-          <div class="section-kicker">Messages</div>
-          <h2>Mode messages</h2>
-          <p>Mode messages communicate the current high-level phase of the provider game Front End.</p>
-          <div class="reference-grid">
-            <div class="reference-item"><code>init</code><span>Wrapper initialization started.</span></div>
-            <div class="reference-item"><code>ready</code><span>Game is ready for normal interaction.</span></div>
-            <div class="reference-item"><code>spin</code><span>A spin has started.</span></div>
-            <div class="reference-item"><code>win</code><span>The current spin produced a win.</span></div>
-            <div class="reference-item"><code>bonusGame</code><span>Game is in a bonus / Free Games phase.</span></div>
-            <div class="reference-item"><code>error</code><span>Game entered an error state.</span></div>
-            <div class="reference-item"><code>closed</code><span>Game has closed.</span></div>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Provider game Front End → Top Spin</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"init","data":{}}}
+          <section class="doc-section" id="modes" data-title="Modes">
+            <div class="section-kicker">Messages</div>
+            <h2>Mode messages</h2>
+            <p>
+              Mode messages communicate the current high-level phase of the
+              provider game front end.
+            </p>
+            <div class="reference-grid">
+              <div class="reference-item">
+                <code>init</code><span>Wrapper initialization started.</span>
+              </div>
+              <div class="reference-item">
+                <code>ready</code
+                ><span>Game is ready for normal interaction.</span>
+              </div>
+              <div class="reference-item">
+                <code>spin</code><span>A spin has started.</span>
+              </div>
+              <div class="reference-item">
+                <code>win</code><span>The current spin produced a win.</span>
+              </div>
+              <div class="reference-item">
+                <code>bonusGame</code
+                ><span>Game is in a bonus / Free Games phase.</span>
+              </div>
+              <div class="reference-item">
+                <code>error</code><span>Game entered an error state.</span>
+              </div>
+              <div class="reference-item">
+                <code>closed</code><span>Game has closed.</span>
+              </div>
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Provider game front end → Top Spin</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"init","data":{}}}
 {"mode":{"name":"ready","data":{}}}
 {"mode":{"name":"spin","data":{}}}
 {"mode":{"name":"win","data":{}}}
 {"mode":{"name":"bonusGame","data":{}}}
 {"mode":{"name":"error","data":{}}}
 {"mode":{"name":"closed","data":{}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="states" data-title="States">
-          <div class="section-kicker">Messages</div>
-          <h2>State messages</h2>
-          <p>State messages provide more specific information about the current provider game state.</p>
-          <div class="reference-grid">
-            <div class="reference-item"><code>beforeSpin</code><span>Regular game is ready for the next spin; includes the current balance.</span></div>
-            <div class="reference-item"><code>spinning</code><span>A regular game spin is in progress.</span></div>
-            <div class="reference-item"><code>freeGamesStart</code><span>A Free Games round starts; includes balance and cumulative round win.</span></div>
-            <div class="reference-item"><code>freeGamesBeforeSpin</code><span>The next awarded Free Game is ready to start.</span></div>
-            <div class="reference-item"><code>freeGamesMore</code><span>Additional Free Games were awarded during the round.</span></div>
-            <div class="reference-item"><code>freeGamesSpinning</code><span>A Free Game spin is in progress.</span></div>
-            <div class="reference-item"><code>freeGamesEnd</code><span>The Free Games round has ended; includes the updated balance.</span></div>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Regular game states</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"state":{"name":"beforeSpin","data":{"balance":1000}}}
+          <section class="doc-section" id="states" data-title="States">
+            <div class="section-kicker">Messages</div>
+            <h2>State messages</h2>
+            <p>
+              State messages provide more specific information about the current
+              provider game state.
+            </p>
+            <div class="reference-grid">
+              <div class="reference-item">
+                <code>beforeSpin</code
+                ><span
+                  >Regular game is ready for the next spin; includes the current
+                  balance.</span
+                >
+              </div>
+              <div class="reference-item">
+                <code>spinning</code
+                ><span>A regular game spin is in progress.</span>
+              </div>
+              <div class="reference-item">
+                <code>freeGamesStart</code
+                ><span
+                  >A Free Games round starts; includes balance and cumulative
+                  round win.</span
+                >
+              </div>
+              <div class="reference-item">
+                <code>freeGamesBeforeSpin</code
+                ><span>The next awarded Free Game is ready to start.</span>
+              </div>
+              <div class="reference-item">
+                <code>freeGamesMore</code
+                ><span
+                  >Additional Free Games were awarded during the round.</span
+                >
+              </div>
+              <div class="reference-item">
+                <code>freeGamesSpinning</code
+                ><span>A Free Game spin is in progress.</span>
+              </div>
+              <div class="reference-item">
+                <code>freeGamesEnd</code
+                ><span
+                  >The Free Games round has ended; includes the updated
+                  balance.</span
+                >
+              </div>
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Regular game states</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"state":{"name":"beforeSpin","data":{"balance":1000}}}
 {"state":{"name":"spinning","data":{}}}</code></pre>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Free Games states</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"state":{"name":"freeGamesStart","data":{"balance":1000,"totalRoundWin":0}}}
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Free Games states</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"state":{"name":"freeGamesStart","data":{"balance":1000,"totalRoundWin":0}}}
 {"state":{"name":"freeGamesBeforeSpin","data":{"totalRoundWin":0}}}
 {"state":{"name":"freeGamesMore","data":{"totalRoundWin":0}}}
 {"state":{"name":"freeGamesSpinning","data":{}}}
 {"state":{"name":"freeGamesEnd","data":{"balance":1000}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="events" data-title="Events">
-          <div class="section-kicker">Messages</div>
-          <h2>Event messages</h2>
-          <p>Events report changes that occur inside the provider game Front End.</p>
-          <div class="reference-grid two-column">
-            <div class="reference-item"><code>balanceChange</code><span>Updated game balance.</span></div>
-            <div class="reference-item"><code>increaseWin</code><span>Cumulative win for the spin.</span></div>
-            <div class="reference-item"><code>betChange</code><span>Current bet value changed.</span></div>
-            <div class="reference-item"><code>linesChange</code><span>Active lines and bet changed.</span></div>
-            <div class="reference-item"><code>gameModeChange</code><span>Bet multiplier changed for the active game mode.</span></div>
-            <div class="reference-item"><code>splashScreenOpen</code><span>Splash screen opened.</span></div>
-            <div class="reference-item"><code>splashScreenClose</code><span>Splash screen closed.</span></div>
-            <div class="reference-item"><code>payTable</code><span>Paytable visibility changed.</span></div>
-            <div class="reference-item"><code>sound / music</code><span>Audio state changed.</span></div>
-            <div class="reference-item"><code>gameClosing</code><span>Game is closing.</span></div>
-            <div class="reference-item"><code>errorDialog</code><span>Error dialog state.</span></div>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Provider game Front End → Top Spin · representative values</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"balanceChange","data":{"value":1000}}}
+          <section class="doc-section" id="events" data-title="Events">
+            <div class="section-kicker">Messages</div>
+            <h2>Event messages</h2>
+            <p>
+              Events report changes that occur inside the provider game front
+              end.
+            </p>
+            <div class="reference-grid two-column">
+              <div class="reference-item">
+                <code>balanceChange</code><span>Updated game balance.</span>
+              </div>
+              <div class="reference-item">
+                <code>increaseWin</code
+                ><span>Cumulative win for the spin.</span>
+              </div>
+              <div class="reference-item">
+                <code>betChange</code><span>Current bet value changed.</span>
+              </div>
+              <div class="reference-item">
+                <code>linesChange</code
+                ><span>Active lines and bet changed.</span>
+              </div>
+              <div class="reference-item">
+                <code>gameModeChange</code
+                ><span>Bet multiplier changed for the active game mode.</span>
+              </div>
+              <div class="reference-item">
+                <code>splashScreenOpen</code><span>Splash screen opened.</span>
+              </div>
+              <div class="reference-item">
+                <code>splashScreenClose</code><span>Splash screen closed.</span>
+              </div>
+              <div class="reference-item">
+                <code>payTable</code><span>Paytable visibility changed.</span>
+              </div>
+              <div class="reference-item">
+                <code>sound / music</code><span>Audio state changed.</span>
+              </div>
+              <div class="reference-item">
+                <code>gameClosing</code><span>Game is closing.</span>
+              </div>
+              <div class="reference-item">
+                <code>errorDialog</code><span>Error dialog state.</span>
+              </div>
+              <div class="reference-item">
+                <a href="#errors"><code>disconnect</code></a
+                ><span>Optional. Reports a lost connection.</span>
+              </div>
+              <div class="reference-item">
+                <a href="#errors"><code>reconnect</code></a
+                ><span
+                  >Optional. Reports that the connection was restored.</span
+                >
+              </div>
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span
+                  >Provider game front end → Top Spin · representative
+                  values</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"balanceChange","data":{"value":1000}}}
 {"event":{"name":"increaseWin","data":{"value":100}}}
 {"event":{"name":"betChange","data":{"value":20}}}
 {"event":{"name":"linesChange","data":{"lines":5,"value":100}}}
@@ -499,265 +1148,604 @@ window.postMessage(message, "*");</code></pre>
 {"event":{"name":"music","data":{"value":0}}}
 {"event":{"name":"gameClosing","data":{}}}
 {"event":{"name":"errorDialog","data":{}}}</code></pre>
-          </div>
+            </div>
 
-          <h3>gameModeChange</h3>
-          <p><strong>If applicable - only for dynamic extra/double bet game feature</strong></p>
-          <p>The provider sends <code class="protocol-label">event:gameModeChange</code> to report the bet multiplier for the active game mode. Top Spin multiplies each original bet amount from the active <code>config.gameModeData</code> entry by <code>event.data.betMultiplier</code>. A multiplier of <code>1</code> restores the original amounts, and <code>2</code> doubles them. The example includes <code>event.data.gameMode</code> for the configured mode. Top Spin uses its currently active mode to select the bet list.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Example · Restoring a bet multiplier of 2</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"gameModeChange","data":{"gameMode":0,"betMultiplier":2}}}</code></pre>
-          </div>
-          <p>When the provider sends <code class="protocol-label">event:gameModeChange</code> during initialization, it reports the active multiplier in <code>event.data.betMultiplier</code>.</p>
-          <p><code class="protocol-label">mode:init</code> → <code>config</code> → <code class="protocol-label">event:gameModeChange</code> → <code class="protocol-label">mode:ready</code></p>
-          <p>When a multiplier change affects the total bet during play, the provider sends <code class="protocol-label">event:betChange</code> with the new total in <code>event.data.value</code>, followed by <code class="protocol-label">event:gameModeChange</code> with the new multiplier in <code>event.data.betMultiplier</code>.</p>
-          <p>On re-entry, the provider restores the last active <code>betMultiplier</code> value.</p>
-        </section>
+            <h3>gameModeChange</h3>
+            <p>
+              <strong
+                >If applicable - only for games with a dynamic extra/double bet
+                feature</strong
+              >
+            </p>
+            <p>
+              The provider sends
+              <code class="protocol-label">event:gameModeChange</code> to report
+              the bet multiplier for the active game mode. Top Spin multiplies
+              each original bet amount from the active
+              <code>config.gameModeData</code> entry by
+              <code>event.data.betMultiplier</code>. A multiplier of
+              <code>1</code> restores the original amounts, and
+              <code>2</code> doubles them. The example includes
+              <code>event.data.gameMode</code> for the configured mode. Top Spin
+              uses its currently active mode to select the bet list.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Example · Restoring a saved bet multiplier of 2</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"gameModeChange","data":{"gameMode":0,"betMultiplier":2}}}</code></pre>
+            </div>
+            <p>
+              When the provider sends
+              <code class="protocol-label">event:gameModeChange</code> during
+              initialization, it reports the active multiplier in
+              <code>event.data.betMultiplier</code>.
+            </p>
+            <p>
+              <code class="protocol-label">mode:init</code> →
+              <code>config</code> →
+              <code class="protocol-label">event:gameModeChange</code> →
+              <code class="protocol-label">mode:ready</code>
+            </p>
+            <p>
+              When a multiplier change affects the total bet during play, the
+              provider sends
+              <code class="protocol-label">event:betChange</code> with the new
+              total in <code>event.data.value</code>, followed by
+              <code class="protocol-label">event:gameModeChange</code> with the
+              new multiplier in <code>event.data.betMultiplier</code>.
+            </p>
+            <p>
+              When the game is opened again after being closed, the provider restores the last active <code>betMultiplier</code> value and reports it in <code class="protocol-label">event:gameModeChange</code> during initialization.
+            </p>
+          </section>
 
-        <section class="doc-section" id="actions" data-title="Actions">
-          <div class="section-kicker">Messages</div>
-          <h2>Top Spin actions</h2>
-          <p>Top Spin sends <code>action</code> messages to request an operation from the provider game Front End. Where applicable, the provider game confirms the result with an event.</p>
-          <div class="message-table-wrap">
-            <table class="message-table">
-              <thead><tr><th>Action</th><th>Expected game behavior</th><th>Confirmation</th></tr></thead>
-              <tbody>
-                <tr><td><code>spin</code></td><td>Starts a spin.</td><td><code class="protocol-label">mode:spin</code></td></tr>
-                <tr><td><code>betDown / betUp</code></td><td>Changes the bet by one step.</td><td><code class="protocol-label">event:betChange</code></td></tr>
-                <tr><td><code>setBet</code></td><td>Sets the bet to the supplied amount.</td><td><code class="protocol-label">event:betChange</code></td></tr>
-                <tr><td><code>updateBalance</code></td><td>Returns the current balance.</td><td><code class="protocol-label">event:balanceChange</code></td></tr>
-                <tr><td><code>payTable</code></td><td>Toggles paytable visibility.</td><td><code class="protocol-label">event:payTable</code></td></tr>
-                <tr><td><code>overrideMaxBet</code></td><td>Limits the maximum available bet.</td><td><code class="protocol-label">event:betChange</code></td></tr>
-                <tr><td><code>overrideMinBet</code></td><td>Limits the minimum available bet.</td><td><code class="protocol-label">event:betChange</code></td></tr>
-                <tr><td><code>maxBet</code></td><td>Sets the maximum bet on the current line.</td><td><code class="protocol-label">event:betChange</code></td></tr>
-                <tr><td><code>overrideLines</code></td><td>Overrides selectable lines, if applicable. Not required for fixed-line games.</td><td><code class="protocol-label">event:linesChange</code></td></tr>
-                <tr><td><code>sound / music</code></td><td>Toggles the game audio state.</td><td><code class="protocol-label">event:sound / event:music</code></td></tr>
-                <tr><td><code>leaveGame</code></td><td>Closes the game.</td><td><code class="protocol-label">event:gameClosing</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Top Spin → provider game Front End · representative values</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"action":{"name":"spin"}}
+          <section class="doc-section" id="actions" data-title="Actions">
+            <div class="section-kicker">Messages</div>
+            <h2>Top Spin actions</h2>
+            <p>
+              Top Spin sends <code>action</code> messages to request an
+              operation from the provider game front end. Where applicable, the
+              provider game confirms the result with a mode or event message.
+            </p>
+            <div class="message-table-wrap">
+              <table class="message-table">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Expected game behavior</th>
+                    <th>Confirmation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>startSpin</code></td>
+                    <td>Starts a spin.</td>
+                    <td><code class="protocol-label">mode:spin</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>betDown / betUp</code></td>
+                    <td>Changes the bet by one step.</td>
+                    <td><code class="protocol-label">event:betChange</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>setBet</code></td>
+                    <td>Sets the bet to the supplied amount.</td>
+                    <td><code class="protocol-label">event:betChange</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>updateBalance</code></td>
+                    <td>Reports the current balance.</td>
+                    <td>
+                      <code class="protocol-label">event:balanceChange</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>payTable</code></td>
+                    <td>Sets paytable visibility.</td>
+                    <td><code class="protocol-label">event:payTable</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>overrideMaxBet</code></td>
+                    <td>Limits the maximum available bet.</td>
+                    <td><code class="protocol-label">event:betChange</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>overrideMinBet</code></td>
+                    <td>Limits the minimum available bet.</td>
+                    <td><code class="protocol-label">event:betChange</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>maxBet</code></td>
+                    <td>Sets the maximum bet on the current line.</td>
+                    <td><code class="protocol-label">event:betChange</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>overrideLines</code></td>
+                    <td>
+                      Overrides selectable lines, if applicable. Not required
+                      for fixed-line games.
+                    </td>
+                    <td>
+                      <code class="protocol-label">event:linesChange</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>sound / music</code></td>
+                    <td>
+                      Sets the audio state. <code>1</code> enables it and
+                      <code>0</code> disables it.
+                    </td>
+                    <td>
+                      <code class="protocol-label"
+                        >event:sound / event:music</code
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>leaveGame</code></td>
+                    <td>Closes the game.</td>
+                    <td>
+                      <code class="protocol-label">event:gameClosing</code> →
+                      <code class="protocol-label">mode:closed</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span
+                  >Top Spin → provider game front end · representative
+                  values</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"action":{"name":"startSpin"}}
 {"action":{"name":"betDown"}}
 {"action":{"name":"betUp"}}
 {"action":{"name":"setBet","value":20}}
 {"action":{"name":"updateBalance"}}
-{"action":{"name":"payTable","data":{"value":1}}}
+{"action":{"name":"payTable"}}
 {"action":{"name":"overrideMaxBet","value":100}}
 {"action":{"name":"overrideMinBet","value":5}}
 {"action":{"name":"maxBet"}}
 {"action":{"name":"overrideLines","value":5}}
-{"action":{"name":"sound","data":{"value":1}}}
-{"action":{"name":"music","data":{"value":0}}}
+{"action":{"name":"sound","value":1}}
+{"action":{"name":"music","value":0}}
 {"action":{"name":"leaveGame"}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="regular-spin" data-title="Regular spin">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Regular spin flow</h2>
-          <p>When a regular spin starts, the provider game Front End enters <code class="protocol-label">mode:spin</code> and sends the <code class="protocol-label">state:spinning</code>.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Spin started</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"spin","data":{}}}
+          <section
+            class="doc-section"
+            id="regular-spin"
+            data-title="Regular spin"
+          >
+            <div class="section-kicker">Game lifecycle</div>
+            <h2>Regular spin flow</h2>
+            <p>
+              When a regular spin starts, the provider game front end enters
+              <code class="protocol-label">mode:spin</code> and sends the
+              <code class="protocol-label">state:spinning</code>.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Spin started</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"spin","data":{}}}
 {"state":{"name":"spinning","data":{}}}</code></pre>
-          </div>
-          <p>If the spin finishes without a win, the provider game returns to <code class="protocol-label">mode:ready</code> and the <code class="protocol-label">state:beforeSpin</code>:</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>No win</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"ready","data":{}}}
+            </div>
+            <p>
+              If the spin finishes without a win, the provider game returns to
+              <code class="protocol-label">mode:ready</code> and the
+              <code class="protocol-label">state:beforeSpin</code>:
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>No win</span><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"ready","data":{}}}
 {"state":{"name":"beforeSpin","data":{"balance":1000}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="win-flow" data-title="Win flow">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Regular spin win</h2>
-          <p>When a regular spin produces a win, the provider game enters <code class="protocol-label">mode:win</code> and then reports the cumulative win with the <code class="protocol-label">event:increaseWin</code>. Once ready again, the provider game returns to <code class="protocol-label">mode:ready</code> and the <code class="protocol-label">state:beforeSpin</code>.</p>
-          <div class="code-block">
-            <div class="code-header"><span>Game Front End → Top Spin</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"win","data":{}}}
+          <section class="doc-section" id="win-flow" data-title="Win flow">
+            <div class="section-kicker">Game lifecycle</div>
+            <h2>Regular spin win</h2>
+            <p>
+              When a regular spin produces a win, the provider game enters
+              <code class="protocol-label">mode:win</code> and then reports the
+              cumulative win with the
+              <code class="protocol-label">event:increaseWin</code>. Once ready
+              again, the provider game returns to
+              <code class="protocol-label">mode:ready</code> and the
+              <code class="protocol-label">state:beforeSpin</code>.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Provider game front end → Top Spin</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"win","data":{}}}
 {"event":{"name":"increaseWin","data":{"value":100}}}
 {"mode":{"name":"ready","data":{}}}
 {"state":{"name":"beforeSpin","data":{"balance":1000}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="free-games" data-title="Free Games">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Free Games flow</h2>
-          <p>When Free Games are won, the provider game first enters <code class="protocol-label">mode:win</code> and reports the win with the <code class="protocol-label">event:increaseWin</code>. Once the balance is updated and the first Free Game is ready, the provider game enters <code class="protocol-label">mode:bonusGame</code> and sends the <code class="protocol-label">state:freeGamesStart</code>.</p>
+          <section class="doc-section" id="free-games" data-title="Free Games">
+            <div class="section-kicker">Game lifecycle</div>
+            <h2>Free Games flow</h2>
+            <p>
+              When Free Games are won, the provider game first enters
+              <code class="protocol-label">mode:win</code> and reports the win
+              with the <code class="protocol-label">event:increaseWin</code>.
+              Once the balance is updated and the first Free Game is ready, the
+              provider game enters
+              <code class="protocol-label">mode:bonusGame</code> and sends the
+              <code class="protocol-label">state:freeGamesStart</code>.
+            </p>
 
-          <div class="mini-flow">
-            <span class="protocol-label">mode:win</span><i>→</i><span class="protocol-label">event:increaseWin</span><i>→</i><span class="protocol-label">mode:bonusGame</span><i>→</i><span class="protocol-label">state:freeGamesStart</span>
-          </div>
+            <div class="mini-flow">
+              <span class="protocol-label">mode:win</span><i>→</i
+              ><span class="protocol-label">event:increaseWin</span><i>→</i
+              ><span class="protocol-label">mode:bonusGame</span><i>→</i
+              ><span class="protocol-label">state:freeGamesStart</span>
+            </div>
 
-          <div class="code-block">
-            <div class="code-header"><span>Free Games start</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"win","data":{}}}
+            <div class="code-block">
+              <div class="code-header">
+                <span>Free Games start</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"win","data":{}}}
 {"event":{"name":"increaseWin","data":{"value":100}}}
 {"mode":{"name":"bonusGame","data":{}}}
 {"state":{"name":"freeGamesStart","data":{"balance":1000,"totalRoundWin":0}}}</code></pre>
-          </div>
+            </div>
 
-          <h3>Preparation for the next Free Game</h3>
-          <p>Before each subsequent Free Game, the provider game sends the <code class="protocol-label">state:freeGamesBeforeSpin</code> with the cumulative round win.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Before the next Free Game</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"state":{"name":"freeGamesBeforeSpin","data":{"totalRoundWin":100}}}</code></pre>
-          </div>
+            <h3>Preparation for the next Free Game</h3>
+            <p>
+              Before each subsequent Free Game, the provider game sends the
+              <code class="protocol-label">state:freeGamesBeforeSpin</code> with
+              the cumulative round win.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Before the next Free Game</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"state":{"name":"freeGamesBeforeSpin","data":{"totalRoundWin":100}}}</code></pre>
+            </div>
 
-          <h3>Additional Free Games</h3>
-          <p>If a Free Game awards more Free Games, the provider game sends the <code class="protocol-label">state:freeGamesMore</code> with the current cumulative round win before the round continues.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Additional Free Games awarded</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"state":{"name":"freeGamesMore","data":{"totalRoundWin":250}}}
+            <h3>Additional Free Games</h3>
+            <p>
+              If a Free Game awards more Free Games, the provider game sends the
+              <code class="protocol-label">state:freeGamesMore</code> with the
+              current cumulative round win before the round continues.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Additional Free Games awarded</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"state":{"name":"freeGamesMore","data":{"totalRoundWin":250}}}
 {"state":{"name":"freeGamesBeforeSpin","data":{"totalRoundWin":250}}}</code></pre>
-          </div>
+            </div>
 
-          <h3>Spin flow inside Free Games</h3>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Free Game spin</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"spin","data":{}}}
+            <h3>Spin flow inside Free Games</h3>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Free Game spin</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"spin","data":{}}}
 {"state":{"name":"freeGamesSpinning","data":{}}}</code></pre>
-          </div>
+            </div>
 
-          <h3>Free Games completion</h3>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Free Games end</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"ready","data":{}}}
+            <h3>Free Games completion</h3>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Free Games end</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"ready","data":{}}}
 {"state":{"name":"freeGamesEnd","data":{"balance":1000}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="balance-updates" data-title="Balance updates">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Balance updates</h2>
-          <p>Each time the provider game Front End updates its balance, it should send a <code class="protocol-label">event:balanceChange</code> to Top Spin.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Game Front End → Top Spin</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"balanceChange","data":{"value":1000}}}</code></pre>
-          </div>
-          <p>If Top Spin explicitly requests a balance update, the provider game responds with the same <code class="protocol-label">event:balanceChange</code> containing the current value.</p>
-          <div class="request-response">
-            <div>
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h10M4 9h6M4 13h6M14 12l5 5-5 5M9 17h10"/></svg>
-              <span class="rr-label">Request</span>
-              <h3>Balance request</h3>
-              <span class="direction-tag incoming">TOP SPIN → GAME Front End</span>
-              <pre><code>{
+          <section
+            class="doc-section"
+            id="balance-updates"
+            data-title="Balance updates"
+          >
+            <div class="section-kicker">Game lifecycle</div>
+            <h2>Balance updates</h2>
+            <p>
+              When the provider game updates its balance, such as after a
+              transfer, it sends
+              <code class="protocol-label">event:balanceChange</code> to Top
+              Spin. The
+              <code class="protocol-label">state:beforeSpin</code> message
+              carries the current balance when the game is ready for the next
+              spin.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Provider game front end → Top Spin</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"balanceChange","data":{"value":1000}}}</code></pre>
+            </div>
+            <p>
+              If Top Spin explicitly requests a balance update, the provider
+              game responds with the same
+              <code class="protocol-label">event:balanceChange</code> containing
+              the current value.
+            </p>
+            <div class="request-response">
+              <div>
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h10M4 9h6M4 13h6M14 12l5 5-5 5M9 17h10" />
+                </svg>
+                <span class="rr-label">Request</span>
+                <h3>Balance request</h3>
+                <span class="direction-tag incoming"
+                  >TOP SPIN → GAME Front End</span
+                >
+                <pre><code>{
   "action": {
     "name": "updateBalance"
   }
 }</code></pre>
-            </div>
-            <span class="rr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></span>
-            <div>
-              <svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-7 6 2 2 4-4"/></svg>
-              <span class="rr-label">Response</span>
-              <h3>Current balance</h3>
-              <span class="direction-tag outgoing">GAME Front End → TOP SPIN</span>
-              <pre><code>{
+              </div>
+              <span class="rr-arrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+              ></span>
+              <div>
+                <svg
+                  class="card-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="15" rx="2" />
+                  <path d="M3 9h18m-7 6 2 2 4-4" />
+                </svg>
+                <span class="rr-label">Response</span>
+                <h3>Current balance</h3>
+                <span class="direction-tag outgoing"
+                  >GAME Front End → TOP SPIN</span
+                >
+                <pre><code>{
   "event": {
     "name": "balanceChange",
     "data": { "value": 1000 }
   }
 }</code></pre>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="doc-section" id="game-closing" data-title="Game closing">
-          <div class="section-kicker">Game lifecycle</div>
-          <h2>Game closing</h2>
-          <p>For unconventional or other reasons where the provider game needs to close, or when the provider game receives a <code>leaveGame</code> action from Top Spin, the provider game notifies Top Spin with the <code class="protocol-label">event:gameClosing</code> followed by <code class="protocol-label">mode:closed</code>.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Game Front End → Top Spin</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"gameClosing","data":{}}}
+          <section
+            class="doc-section"
+            id="game-closing"
+            data-title="Game closing"
+          >
+            <div class="section-kicker">Game lifecycle</div>
+            <h2>Game closing</h2>
+            <p>
+              If the provider game needs to close for any reason, or receives a
+              <code>leaveGame</code> it sends
+              <code class="protocol-label">event:gameClosing</code> followed by
+              <code class="protocol-label">mode:closed</code>.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Provider game front end → Top Spin</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"gameClosing","data":{}}}
 {"mode":{"name":"closed","data":{}}}</code></pre>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section class="doc-section" id="complete-flow" data-title="Complete message flow">
-          <div class="section-kicker">Reference</div>
-          <h2>Complete regular game flow</h2>
-          <p>This condensed sequence shows the normal lifecycle from provider game opening through a spin and back to the ready state.</p>
+          <section
+            class="doc-section"
+            id="complete-flow"
+            data-title="Complete message flow"
+          >
+            <div class="section-kicker">Reference</div>
+            <h2>Complete regular game flow</h2>
+            <p>
+              This condensed sequence shows the normal lifecycle from provider
+              game opening through a spin and back to the ready state.
+            </p>
 
-          <div class="timeline">
-            <div class="timeline-item"><span>1</span><div><strong>Initialization</strong><code class="protocol-label">mode:init</code></div></div>
-            <div class="timeline-item"><span>2</span><div><strong>Configuration</strong><code>config</code></div></div>
-            <div class="timeline-item"><span>3</span><div><strong>Ready</strong><code class="protocol-label">mode:ready</code></div></div>
-            <div class="timeline-item"><span>4</span><div><strong>Before spin</strong><code class="protocol-label">state:beforeSpin</code></div></div>
-            <div class="timeline-item"><span>5</span><div><strong>Spin</strong><code class="protocol-label">mode:spin</code></div></div>
-            <div class="timeline-item"><span>6</span><div><strong>Spinning</strong><code class="protocol-label">state:spinning</code></div></div>
-            <div class="timeline-item optional"><span>7</span><div><strong>Win · if applicable</strong><code class="protocol-label">mode:win → event:increaseWin</code></div></div>
-            <div class="timeline-item"><span>8</span><div><strong>Ready again</strong><code class="protocol-label">mode:ready → state:beforeSpin</code></div></div>
-          </div>
-        </section>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span>1</span>
+                <div>
+                  <strong>Initialization</strong
+                  ><code class="protocol-label">mode:init</code>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span>2</span>
+                <div><strong>Configuration</strong><code>config</code></div>
+              </div>
+              <div class="timeline-item">
+                <span>3</span>
+                <div>
+                  <strong>Ready</strong
+                  ><code class="protocol-label">mode:ready</code>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span>4</span>
+                <div>
+                  <strong>Before spin</strong
+                  ><code class="protocol-label">state:beforeSpin</code>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span>5</span>
+                <div>
+                  <strong>Spin</strong
+                  ><code class="protocol-label">mode:spin</code>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span>6</span>
+                <div>
+                  <strong>Spinning</strong
+                  ><code class="protocol-label">state:spinning</code>
+                </div>
+              </div>
+              <div class="timeline-item optional">
+                <span>7</span>
+                <div>
+                  <strong>Win · if applicable</strong
+                  ><code class="protocol-label"
+                    >mode:win → event:increaseWin</code
+                  >
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span>8</span>
+                <div>
+                  <strong>Ready again</strong
+                  ><code class="protocol-label"
+                    >mode:ready → state:beforeSpin</code
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
 
-        <section class="doc-section" id="errors" data-title="Connection & errors">
-          <div class="section-kicker">Reference</div>
-          <h2>Connection & errors</h2>
-          <h3>Disconnect</h3>
-          <p>The provider game enters <code class="protocol-label">mode:error</code> on an internet disconnection. The <code class="protocol-label">event:disconnect</code> is optional.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Required error mode</span><button class="copy-button">Copy</button></div>
-            <pre><code>{"mode":{"name":"error","data":{}}}</code></pre>
-          </div>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Disconnect event <strong class="optional-badge">Optional</strong></span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"disconnect","data":{}}}</code></pre>
-          </div>
-          <h3>Reconnect</h3>
-          <p>The provider game may send the optional <code class="protocol-label">event:reconnect</code> when the internet connection is restored.</p>
-          <div class="code-block compact-code">
-            <div class="code-header"><span>Reconnect event <strong class="optional-badge">Optional</strong></span><button class="copy-button">Copy</button></div>
-            <pre><code>{"event":{"name":"reconnect","data":{}}}</code></pre>
-          </div>
-          <div class="callout neutral-callout">
-            <div class="callout-icon">i</div>
-            <div><strong>Provider-specific reconnect flow</strong><p>After reconnect, restoring <code class="protocol-label">mode:ready</code> and the <code class="protocol-label">state:beforeSpin</code> can require provider-specific cooperation.</p></div>
-          </div>
-        </section>
+          <section
+            class="doc-section"
+            id="errors"
+            data-title="Connection & errors"
+          >
+            <div class="section-kicker">Reference</div>
+            <h2>Connection & errors</h2>
+            <h3>Disconnect</h3>
+            <p>
+              The provider game enters
+              <code class="protocol-label">mode:error</code> when the internet
+              connection is lost. The
+              <code class="protocol-label">event:disconnect</code> is optional.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span>Required error mode</span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"mode":{"name":"error","data":{}}}</code></pre>
+            </div>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span
+                  >Disconnect event
+                  <strong class="optional-badge">Optional</strong></span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"disconnect","data":{}}}</code></pre>
+            </div>
+            <h3>Reconnect</h3>
+            <p>
+              The provider game may send the optional
+              <code class="protocol-label">event:reconnect</code> when the
+              internet connection is restored.
+            </p>
+            <div class="code-block compact-code">
+              <div class="code-header">
+                <span
+                  >Reconnect event
+                  <strong class="optional-badge">Optional</strong></span
+                ><button class="copy-button">Copy</button>
+              </div>
+              <pre><code>{"event":{"name":"reconnect","data":{}}}</code></pre>
+            </div>
+            <div class="callout neutral-callout">
+              <div class="callout-icon">i</div>
+              <div>
+                <strong>Provider-specific reconnect flow</strong>
+                <p>
+                  After reconnecting, when the game is ready for the next spin,
+                  send <code class="protocol-label">mode:ready</code> followed
+                  by <code class="protocol-label">state:beforeSpin</code> with
+                  the current balance.
+                </p>
+              </div>
+            </div>
+          </section>
 
-        <footer class="doc-footer">
-          <div><strong>Top Spin Front End Wrapper Protocol</strong><span>Documentation prototype · v4.5</span></div>
-          <a href="#welcome">Back to top ↑</a>
-        </footer>
-      </article>
-    </main>
+          <footer class="doc-footer">
+            <div>
+              <strong>Top Spin Front End Wrapper Protocol</strong
+              ><span>Documentation prototype · v4.5</span>
+            </div>
+            <a class="back-to-top" href="#welcome" hidden>Back to top ↑</a>
+          </footer>
+        </article>
+      </main>
 
-    <aside class="toc" aria-label="On this page">
-      <div class="toc-inner">
-        <div class="toc-title">On this page</div>
-        <a href="#welcome">Welcome</a>
-        <a href="#overview">Integration overview</a>
-        <a href="#quick-start">Quick start</a>
-        <a href="#initialization">Initialization flow</a>
-        <a href="#message-structure">Message structure</a>
-        <a href="#regular-spin">Regular spin</a>
-        <a href="#free-games">Free Games</a>
-        <a href="#balance-updates">Balance updates</a>
-        <a href="#complete-flow">Complete flow</a>
-      </div>
-    </aside>
-  </div>
+      <aside class="toc" aria-label="On this page">
+        <div class="toc-inner">
+          <div class="toc-title">On this page</div>
+          <a href="#welcome">Welcome</a>
+          <a href="#overview">Integration overview</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="#initialization">Initialization flow</a>
+          <a href="#message-structure">Message structure</a>
+          <a href="#regular-spin">Regular spin</a>
+          <a href="#free-games">Free Games</a>
+          <a href="#balance-updates">Balance updates</a>
+          <a href="#complete-flow">Complete flow</a>
+        </div>
+      </aside>
+    </div>
 
-  <div class="search-modal" id="searchModal" aria-hidden="true">
-    <div class="search-backdrop" data-close-search></div>
-    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-        <input id="searchInput" type="search" placeholder="Search Top Spin docs..." autocomplete="off" />
-        <kbd>ESC</kbd>
-      </div>
-      <div class="search-results" id="searchResults">
-        <div class="search-empty">Documentation search results appear here.</div>
+    <div class="search-modal" id="searchModal" aria-hidden="true">
+      <div class="search-backdrop" data-close-search></div>
+      <div
+        class="search-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search documentation"
+      >
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
+            />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search Top Spin docs..."
+            autocomplete="off"
+          />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="search-results" id="searchResults">
+          <div class="search-empty">
+            Documentation search results appear here.
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
